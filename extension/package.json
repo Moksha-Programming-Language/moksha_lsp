@@ -1,0 +1,22 @@
+{
+  "name": "moksha-language",
+  "version": "0.0.1",
+  "publisher": "MokshaLanguage",
+  "engines": { "vscode": "^1.0.0" },
+  "contributes": {
+    "languages": [{
+      "id": "mox",
+      "extensions": [".mox"],
+      "aliases": ["Moksha", "mox"],
+      "icon": {
+        "light": "./icons/logo.png",
+        "dark": "./icons/logo.png"
+      }
+    }],
+    "grammars": [{
+      "language": "mox",
+      "scopeName": "source.mox",
+      "path": "./moksha.tmLanguage.json"
+    }]
+  }
+}

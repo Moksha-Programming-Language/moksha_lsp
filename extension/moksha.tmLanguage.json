@@ -1,0 +1,119 @@
+{
+  "scopeName": "source.mox",
+  "fileTypes": ["mox"],
+  "name": "Moksha",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#memory-modifiers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#functions" },
+    { "include": "#numbers" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "match": "//.*$",
+          "name": "comment.line.double-slash.moksha"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "match": "\"[^\"]*\"",
+          "name": "string.quoted.double.moksha"
+        },
+        {
+          "begin": "`",
+          "end": "`",
+          "name": "string.interpolated.moksha",
+          "patterns": [
+            {
+              "begin": "\\$\\{",
+              "end": "\\}",
+              "captures": {
+                "0": { "name": "punctuation.definition.template-expression.moksha" }
+              },
+              "name": "meta.embedded.line.moksha",
+              "patterns": [
+                { "include": "$self" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "memory-modifiers": {
+      "patterns": [
+        {
+          "match": "\\*(mut|view)\\b",
+          "name": "keyword.control.memory.moksha"
+        },
+        {
+          "match": "\\b(ref|unsafe)\\b",
+          "name": "storage.modifier.moksha"
+        }
+      ]
+    },
+    "keywords": {
+      "match": "\\b(if|else|return|new|class|public|constructor|true|false|null)\\b",
+      "name": "keyword.control.moksha"
+    },
+    "types": {
+      "match": "\\b(int|float|double|half|quarter|decimal|bool|char|string|short|long|unsigned|void|i8|u8|i16|u16|i32|u32|i64|u64)\\b",
+      "name": "support.type.moksha"
+    },
+    "functions": {
+      "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()",
+      "name": "entity.name.function.moksha"
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "\\b0x[0-9a-fA-F_]+\\b",
+          "name": "constant.numeric.hex.moksha"
+        },
+        {
+          "match": "\\b0o[0-7_]+\\b",
+          "name": "constant.numeric.octal.moksha"
+        },
+        {
+          "match": "\\b0b[01_]+\\b",
+          "name": "constant.numeric.binary.moksha"
+        },
+        {
+          "match": "\\b\\d[\\d_]*(\\.[\\d_]+)?([eE][+-]?[\\d_]+)?(d|i8|u16|u32|i64)?\\b",
+          "name": "constant.numeric.float.moksha"
+        },
+        {
+          "match": "\\.\\d[\\d_]*\\b",
+          "name": "constant.numeric.float.leading-dot.moksha"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "match": "\\|>",
+          "name": "keyword.operator.pipe.moksha"
+        },
+        {
+          "match": "\\?\\?",
+          "name": "keyword.operator.null-coalescing.moksha"
+        },
+        {
+          "match": "\\?\\.",
+          "name": "keyword.operator.optional-chaining.moksha"
+        },
+        {
+          "match": "(\\+|-|\\*|/|%|\\*\\*|&|\\||\\^|<<|>>|~|==|!=|<|>|<=|>=|&&|\\|\\||!|\\+=|\\*=|\\+\\+|--)",
+          "name": "keyword.operator.arithmetic.moksha"
+        }
+      ]
+    }
+  }
+}
