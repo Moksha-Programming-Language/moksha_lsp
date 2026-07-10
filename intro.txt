@@ -1,1 +1,0 @@
-only for syntax highlight and language server
