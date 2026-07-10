@@ -1,6 +1,7 @@
 {
   "name": "moksha-language",
   "version": "0.0.1",
+  "publisher": "MokshaLanguage",
   "engines": { "vscode": "^1.0.0" },
   "contributes": {
     "languages": [{
